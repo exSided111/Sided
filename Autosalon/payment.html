@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIAL MOTORS — Оплата</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <span class="logo__brand">IMPERIAL</span>
+      <span class="logo__sub">MOTORS • AUTOSALON</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a class="nav__link" href="index.html">Главная</a>
+      <a class="nav__link" href="catalog.html">Каталог</a>
+      <a class="nav__link" href="cart.html">Корзина</a>
+    </nav>
+
+    <div class="userbar">
+      <span class="userbar__name" id="userName">Гость</span>
+      <a class="btn btn--ghost btn--small" id="loginLink" href="login.html">Войти</a>
+      <button class="btn btn--ghost btn--small hidden" id="logoutBtn">Выйти</button>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container">
+    <h1 class="section__title">Оплата (демо)</h1>
+    <p class="section__subtitle">Это учебная страница: данные карты не отправляются никуда.</p>
+
+    <div class="card" style="margin-bottom: 14px;">
+      <div class="card__body">
+        <p class="card__text">Сумма к оплате: <b id="payTotal">0 ₽</b></p>
+        <p class="hint">После успешной «оплаты» корзина очищается.</p>
+      </div>
+    </div>
+
+    <form class="form" id="payForm">
+      <label class="form__label">
+        Имя на карте
+        <input class="input" type="text" required placeholder="IVAN IVANOV" />
+      </label>
+
+      <label class="form__label">
+        Номер карты
+        <input class="input" type="text" required placeholder="0000 0000 0000 0000" />
+      </label>
+
+      <div class="filters" style="grid-template-columns: 1fr 1fr 1fr;">
+        <label class="form__label">
+          MM
+          <input class="input" type="text" required placeholder="12" />
+        </label>
+        <label class="form__label">
+          YY
+          <input class="input" type="text" required placeholder="26" />
+        </label>
+        <label class="form__label">
+          CVC
+          <input class="input" type="password" required placeholder="***" />
+        </label>
+      </div>
+
+      <button class="btn" type="submit">Оплатить</button>
+      <p class="form__hint" id="payHint"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__text">© 2026 IMPERIAL MOTORS. Все права защищены.</p>
+    <div class="footer__links">
+      <a class="footer__link" href="index.html">Главная</a>
+      <a class="footer__link" href="catalog.html">Каталог</a>
+      <a class="footer__link" href="cart.html">Корзина</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cars.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

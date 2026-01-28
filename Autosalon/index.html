@@ -1,0 +1,179 @@
+<!DOCTYPE html> <!-- HTML5 -->
+<html lang="ru"> <!-- Язык страницы -->
+<head> <!-- Служебная часть -->
+  <meta charset="UTF-8" /> <!-- Кодировка -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Адаптив -->
+  <title>IMPERIAL MOTORS — Премиальные автомобили</title> <!-- Заголовок вкладки -->
+  <link rel="stylesheet" href="css/style.css" /> <!-- Подключаем CSS -->
+</head> <!-- Конец head -->
+<body> <!-- Начало body -->
+
+<header class="header"> <!-- Шапка -->
+  <div class="container header__inner"> <!-- Контейнер шапки -->
+
+    <a class="logo" href="index.html"> <!-- Логотип-ссылка -->
+      <span class="logo__brand">IMPERIAL</span> <!-- Название -->
+      <span class="logo__sub">MOTORS • AUTOSALON</span> <!-- Подпись -->
+    </a> <!-- Конец лого -->
+
+    <nav class="nav" id="nav"> <!-- Меню (id для бургера) -->
+      <a class="nav__link" href="index.html">Главная</a> <!-- Ссылка -->
+      <a class="nav__link" href="catalog.html">Каталог</a> <!-- Ссылка -->
+      <a class="nav__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+    </nav> <!-- Конец nav -->
+
+    <div class="userbar"> <!-- Блок пользователя -->
+      <span class="userbar__name" id="userName">Гость</span> <!-- Имя/Гость (меняет JS) -->
+      <a class="btn btn--ghost btn--small" id="loginLink" href="login.html">Войти</a> <!-- Вход -->
+      <button class="btn btn--ghost btn--small hidden" id="logoutBtn">Выйти</button> <!-- Выход -->
+      <button class="burger" id="burger" aria-label="Открыть меню"> <!-- Бургер -->
+        <span class="burger__line"></span> <!-- Линия 1 -->
+        <span class="burger__line"></span> <!-- Линия 2 -->
+        <span class="burger__line"></span> <!-- Линия 3 -->
+      </button> <!-- Конец burger -->
+    </div> <!-- Конец userbar -->
+
+  </div> <!-- Конец container -->
+</header> <!-- Конец header -->
+
+<main> <!-- Основная часть -->
+
+  <section class="hero"> <!-- Первый экран -->
+    <div class="container"> <!-- Контейнер -->
+      <p class="hero__label">Премиальный подбор • Диагностика • Прозрачные сделки</p> <!-- Лейбл -->
+      <h1 class="hero__title">IMPERIAL MOTORS — автомобили, которым доверяют</h1> <!-- Заголовок -->
+      <p class="hero__text">Подбираем и продаём автомобили с понятной историей, аккуратным состоянием и честными документами.</p> <!-- Описание -->
+
+      <div class="hero__actions"> <!-- Кнопки -->
+        <a class="btn" href="catalog.html">Перейти в каталог</a> <!-- Кнопка -->
+        <a class="btn btn--ghost" href="#about">О компании</a> <!-- Якорь -->
+      </div> <!-- Конец кнопок -->
+
+      <div class="brand-strip"> <!-- Блок “логотипы” текстом -->
+        <span class="brand-chip">Porsche</span> <!-- Текст-бренд -->
+        <span class="brand-chip">Mercedes-Benz</span> <!-- Текст-бренд -->
+        <span class="brand-chip">BMW</span> <!-- Текст-бренд -->
+        <span class="brand-chip">Audi</span> <!-- Текст-бренд -->
+        <span class="brand-chip">Toyota</span> <!-- Текст-бренд -->
+      </div> <!-- Конец brand-strip -->
+    </div> <!-- Конец container -->
+  </section> <!-- Конец hero -->
+
+  <section class="section section--muted"> <!-- Секция с контрастом -->
+    <div class="container"> <!-- Контейнер -->
+      <h2 class="section__title">Почему выбирают IMPERIAL MOTORS</h2> <!-- Заголовок -->
+      <p class="section__subtitle">Сдержанный сервис, точная проверка и прозрачные условия — без лишних слов.</p> <!-- Подзаголовок -->
+
+      <div class="grid"> <!-- Сетка карточек -->
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Проверка авто</h3> <!-- Заголовок -->
+            <p class="card__text">Диагностика, осмотр, фиксация состояния и рекомендации до покупки.</p> <!-- Текст -->
+          </div> <!-- Конец тела -->
+        </article> <!-- Конец карточки -->
+
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Документы</h3> <!-- Заголовок -->
+            <p class="card__text">Прозрачная история, проверки по базам, сопровождение сделки.</p> <!-- Текст -->
+          </div> <!-- Конец тела -->
+        </article> <!-- Конец карточки -->
+
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Гарантия и поддержка</h3> <!-- Заголовок -->
+            <p class="card__text">После покупки остаёмся на связи: консультации и сервисные рекомендации.</p> <!-- Текст -->
+          </div> <!-- Конец тела -->
+        </article> <!-- Конец карточки -->
+      </div> <!-- Конец grid -->
+    </div> <!-- Конец container -->
+  </section> <!-- Конец секции -->
+
+  <section class="section" id="about"> <!-- Секция “О компании” -->
+    <div class="container"> <!-- Контейнер -->
+      <h2 class="section__title">О компании</h2> <!-- Заголовок -->
+      <p class="section__subtitle">IMPERIAL MOTORS — автосалон, который ценит репутацию и долгосрочное доверие.</p> <!-- Подзаголовок -->
+
+      <div class="grid"> <!-- Сетка -->
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Подход</h3> <!-- Заголовок -->
+            <p class="card__text">Мы не “продаём любой ценой”. Мы подбираем вариант под задачу клиента и бюджет.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец карточки -->
+
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Стандарты</h3> <!-- Заголовок -->
+            <p class="card__text">Фиксируем состояние, делаем диагностику и объясняем всё понятным языком.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец карточки -->
+
+        <article class="card"> <!-- Карточка -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">Доверие</h3> <!-- Заголовок -->
+            <p class="card__text">Рекомендации клиентов — лучший показатель качества и честности сделки.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец карточки -->
+      </div> <!-- Конец grid -->
+    </div> <!-- Конец container -->
+  </section> <!-- Конец about -->
+
+  <section class="section section--muted"> <!-- Секция-лента -->
+    <div class="container"> <!-- Контейнер -->
+      <h2 class="section__title">Как проходит покупка</h2> <!-- Заголовок -->
+      <p class="section__subtitle">Понятный процесс — без скрытых шагов.</p> <!-- Подзаголовок -->
+
+      <div class="grid"> <!-- Сетка -->
+        <article class="card"> <!-- Шаг 1 -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">1) Выбор</h3> <!-- Заголовок -->
+            <p class="card__text">Подбираем авто по параметрам: марка, год, комплектация, бюджет.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец -->
+
+        <article class="card"> <!-- Шаг 2 -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">2) Проверка</h3> <!-- Заголовок -->
+            <p class="card__text">Осмотр, диагностика, рекомендации, обсуждение нюансов.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец -->
+
+        <article class="card"> <!-- Шаг 3 -->
+          <div class="card__body"> <!-- Тело -->
+            <h3 class="card__title">3) Сделка</h3> <!-- Заголовок -->
+            <p class="card__text">Документы, договор, передача авто. Всё прозрачно и поэтапно.</p> <!-- Текст -->
+          </div> <!-- Конец -->
+        </article> <!-- Конец -->
+      </div> <!-- Конец grid -->
+    </div> <!-- Конец container -->
+  </section> <!-- Конец секции -->
+
+  <section class="section"> <!-- CTA секция -->
+    <div class="container"> <!-- Контейнер -->
+      <h2 class="section__title">Готовы подобрать автомобиль?</h2> <!-- Заголовок -->
+      <p class="section__subtitle">Оставьте заявку или приезжайте в салон — поможем выбрать подходящий вариант.</p> <!-- Подзаголовок -->
+      <div class="hero__actions"> <!-- Кнопки -->
+        <a class="btn" href="catalog.html">Смотреть каталог</a> <!-- Кнопка -->
+        <a class="btn btn--ghost" href="cart.html">Корзина</a> <!-- Кнопка -->
+      </div> <!-- Конец кнопок -->
+    </div> <!-- Конец container -->
+  </section> <!-- Конец CTA -->
+
+</main> <!-- Конец main -->
+
+<footer class="footer"> <!-- Подвал -->
+  <div class="container footer__inner"> <!-- Контейнер -->
+    <p class="footer__text">© 2026 IMPERIAL MOTORS. Все права защищены.</p> <!-- Нормальный коммерческий текст -->
+    <div class="footer__links"> <!-- Ссылки -->
+      <a class="footer__link" href="catalog.html">Каталог</a> <!-- Ссылка -->
+      <a class="footer__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+      <a class="footer__link" href="login.html">Вход</a> <!-- Ссылка -->
+    </div> <!-- Конец -->
+  </div> <!-- Конец container -->
+</footer> <!-- Конец footer -->
+
+<script src="js/auth.js"></script> <!-- Авторизация -->
+<script src="js/main.js"></script> <!-- Бургер + UI -->
+</body> <!-- Конец body -->
+</html> <!-- Конец html -->

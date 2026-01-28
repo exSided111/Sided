@@ -1,0 +1,132 @@
+<!DOCTYPE html> <!-- HTML5 -->
+<html lang="ru"> <!-- Язык -->
+<head> <!-- head -->
+  <meta charset="UTF-8" /> <!-- Кодировка -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Адаптив -->
+  <title>IMPERIAL MOTORS — Каталог</title> <!-- Вкладка -->
+  <link rel="stylesheet" href="css/style.css" /> <!-- CSS -->
+</head> <!-- Конец head -->
+<body> <!-- body -->
+
+<header class="header"> <!-- Шапка -->
+  <div class="container header__inner"> <!-- Контейнер -->
+
+    <a class="logo" href="index.html"> <!-- Лого -->
+      <span class="logo__brand">IMPERIAL</span> <!-- Название -->
+      <span class="logo__sub">MOTORS • AUTOSALON</span> <!-- Подпись -->
+    </a> <!-- Конец -->
+
+    <nav class="nav" id="nav"> <!-- Навигация -->
+      <a class="nav__link" href="index.html">Главная</a> <!-- Ссылка -->
+      <a class="nav__link" href="catalog.html">Каталог</a> <!-- Ссылка -->
+      <a class="nav__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+    </nav> <!-- Конец nav -->
+
+    <div class="userbar"> <!-- Пользователь -->
+      <span class="userbar__name" id="userName">Гость</span> <!-- Имя -->
+      <a class="btn btn--ghost btn--small" id="loginLink" href="login.html">Войти</a> <!-- Войти -->
+      <button class="btn btn--ghost btn--small hidden" id="logoutBtn">Выйти</button> <!-- Выйти -->
+      <button class="burger" id="burger" aria-label="Открыть меню"> <!-- Бургер -->
+        <span class="burger__line"></span> <!-- Линия -->
+        <span class="burger__line"></span> <!-- Линия -->
+        <span class="burger__line"></span> <!-- Линия -->
+      </button> <!-- Конец -->
+    </div> <!-- Конец userbar -->
+
+  </div> <!-- Конец container -->
+</header> <!-- Конец header -->
+
+<main class="section"> <!-- Основной блок -->
+  <div class="container"> <!-- Контейнер -->
+    <h1 class="section__title">Каталог автомобилей</h1> <!-- Заголовок -->
+    <p class="section__subtitle">Подбор по параметрам: поиск, фильтры и сортировка.</p> <!-- Нормальный текст без “учебы” -->
+
+    <div class="filters"> <!-- Панель фильтров -->
+      <input class="input" id="q" type="text" placeholder="Поиск: марка, модель, год..." /> <!-- Поиск -->
+
+      <select class="select" id="brand"> <!-- Бренды -->
+        <option value="all">Все бренды</option> <!-- По умолчанию -->
+      </select> <!-- Конец -->
+
+      <select class="select" id="fuel"> <!-- Топливо -->
+        <option value="all">Любое топливо</option> <!-- Любое -->
+        <option value="Бензин">Бензин</option> <!-- Бензин -->
+        <option value="Дизель">Дизель</option> <!-- Дизель -->
+        <option value="Гибрид">Гибрид</option> <!-- Гибрид -->
+      </select> <!-- Конец -->
+
+      <select class="select" id="sort"> <!-- Сортировка -->
+        <option value="year_desc">Сначала новые</option> <!-- Новые -->
+        <option value="price_asc">Цена ↑</option> <!-- Цена вверх -->
+        <option value="price_desc">Цена ↓</option> <!-- Цена вниз -->
+      </select> <!-- Конец -->
+    </div> <!-- Конец filters -->
+
+    <p class="hint" id="resultHint">Найдено: 0 авто.</p> <!-- Результат -->
+    <div class="grid" id="catalogGrid"></div> <!-- Сюда JS вставит карточки -->
+  </div> <!-- Конец container -->
+</main> <!-- Конец main -->
+
+
+<!-- Модальное окно покупки -->
+<div class="modal hidden" id="buyModal" aria-hidden="true">
+  <div class="modal__backdrop" data-modal-close="1"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <h2 class="modal__title" id="buyTitle">Покупка авто</h2>
+    <p class="modal__subtitle" id="buyCarInfo">Авто: —</p>
+
+    <form class="modal__form" id="buyForm">
+      <input type="hidden" id="buyCarId" />
+
+      <label class="field">
+        <span class="field__label">ФИО</span>
+        <input class="input" id="buyName" type="text" placeholder="Иванов Иван Иванович" required />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Телефон</span>
+        <input class="input" id="buyPhone" type="tel" placeholder="+7 (900) 000-00-00" required />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Паспорт</span>
+        <input class="input" id="buyPassport" type="text" placeholder="45 01 123456" required />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Способ оплаты</span>
+        <select class="input" id="buyPayment" required>
+          <option value="Наличные">Наличные</option>
+          <option value="Карта">Карта</option>
+          <option value="Кредит">Кредит</option>
+          <option value="Перевод">Перевод</option>
+        </select>
+      </label>
+
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-modal-close="1">Отмена</button>
+        <button class="btn" type="submit">Купить</button>
+      </div>
+
+      <p class="modal__hint" id="buyHint"></p>
+    </form>
+  </div>
+</div>
+<!-- /Модальное окно покупки -->
+
+<footer class="footer"> <!-- Подвал -->
+  <div class="container footer__inner"> <!-- Контейнер -->
+    <p class="footer__text">© 2026 IMPERIAL MOTORS. Все права защищены.</p> <!-- Текст -->
+    <div class="footer__links"> <!-- Ссылки -->
+      <a class="footer__link" href="index.html">Главная</a> <!-- Ссылка -->
+      <a class="footer__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+      <a class="footer__link" href="login.html">Вход</a> <!-- Ссылка -->
+    </div> <!-- Конец -->
+  </div> <!-- Конец -->
+</footer> <!-- Конец footer -->
+
+<script src="js/cars.js"></script> <!-- Данные авто -->
+<script src="js/auth.js"></script> <!-- Авторизация -->
+<script src="js/main.js"></script> <!-- Каталог + UI -->
+</body> <!-- Конец body -->
+</html> <!-- Конец html -->

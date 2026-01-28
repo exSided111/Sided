@@ -1,0 +1,487 @@
+:root {                                              /* Переменные темы (меняешь тут — меняется везде) */
+  --bg: #e7e0d4;                                     /* Основной фон: тёплый беж, НЕ белый (не режет глаза) */
+  --bg-2: #ded4c3;                                   /* Второй оттенок фона для полос/градиентов */
+  --panel: #f2eadc;                                  /* Фон карточек (чуть светлее общего) */
+  --band: rgba(26, 24, 20, 0.08);                    /* Тёмные “полосы” на фоне (очень мягко) */
+  --text: #141312;                                   /* Основной текст: почти чёрный */
+  --muted: #5c564e;                                  /* Вторичный текст: тёплый серо-коричневый */
+  --line: rgba(20, 19, 18, 0.18);                    /* Обводки/границы (не слишком яркие) */
+  --line-strong: rgba(20, 19, 18, 0.35);             /* Усиленная обводка для акцентов */
+  --accent: #141312;                                 /* Акцент: тёмный (кнопки) */
+  --radius: 18px;                                    /* Скругления */
+  --shadow: 0 14px 34px rgba(20, 19, 18, 0.10);      /* Мягкая тень (дорого) */
+}                                                    /* Конец :root */
+
+* { box-sizing: border-box; }                        /* Чтобы padding не “раздувал” элементы */
+
+body {                                               /* Общие стили страницы */
+  margin: 0;                                         /* Убираем стандартные отступы */
+  font-family: Arial, sans-serif;                    /* Понятный шрифт без подключений */
+  color: var(--text);                                /* Цвет текста */
+  line-height: 1.5;                                  /* Межстрочный интервал */
+  background:                                         /* Фон: тёплый + полосы + лёгкая глубина */
+    linear-gradient(180deg, var(--band), transparent 18%), /* Верхняя тёмная полоса */
+    linear-gradient(180deg, transparent 72%, var(--band)), /* Нижняя тёмная полоса */
+    radial-gradient(900px 600px at 20% 10%, rgba(20,19,18,0.07), transparent 60%), /* Мягкая тень слева */
+    radial-gradient(900px 600px at 80% 25%, rgba(20,19,18,0.05), transparent 55%), /* Мягкая тень справа */
+    linear-gradient(90deg, rgba(20,19,18,0.03), transparent 35%, rgba(20,19,18,0.03)), /* Лёгкая вертикальная “дорогая бумага” */
+    var(--bg);                                       /* Базовый фон */
+}                                                    /* Конец body */
+
+a { color: inherit; }                                /* Ссылки наследуют цвет (не синие) */
+
+.container {                                         /* Ограничитель ширины */
+  width: min(1100px, 92%);                           /* Или 1100px, или 92% экрана */
+  margin: 0 auto;                                    /* Центрирование */
+}                                                    /* Конец container */
+
+.hidden { display: none !important; }                /* Класс для скрытия элементов */
+
+/* ===== ШАПКА ===== */
+.header {                                            /* Верхняя панель */
+  position: sticky;                                  /* Липнет сверху при скролле */
+  top: 0;                                            /* Прилипает к верхнему краю */
+  background: rgba(231, 224, 212, 0.86);             /* Тёплый полупрозрачный фон */
+  backdrop-filter: blur(10px);                       /* Размытие под шапкой (если поддерживается) */
+  border-bottom: 1px solid var(--line);              /* Линия снизу */
+  z-index: 10;                                       /* Поверх контента */
+}                                                    /* Конец header */
+
+.header__inner {                                     /* Внутренности шапки */
+  display: flex;                                     /* Элементы в ряд */
+  align-items: center;                               /* Выравнивание по вертикали */
+  justify-content: space-between;                    /* Лого слева, меню/аккаунт справа */
+  padding: 14px 0;                                   /* Отступы по высоте */
+  gap: 12px;                                         /* Расстояние между блоками */
+}                                                    /* Конец header__inner */
+
+/* ===== ЛОГОТИП (old money) ===== */
+.logo {                                              /* Ссылка-логотип */
+  text-decoration: none;                             /* Убираем подчёркивание */
+  display: grid;                                     /* Две строки */
+  gap: 2px;                                          /* Расстояние между строками */
+  line-height: 1.05;                                 /* Плотнее */
+}                                                    /* Конец logo */
+
+.logo__brand {                                       /* IMPERIAL */
+  font-weight: 900;                                  /* Жирно */
+  letter-spacing: 2.4px;                             /* Разрядка “дорого” */
+  font-size: 15px;                                   /* Размер */
+  text-transform: uppercase;                         /* Капс */
+}                                                    /* Конец logo__brand */
+
+.logo__sub {                                         /* MOTORS • AUTOSALON */
+  font-size: 11px;                                   /* Мелко */
+  letter-spacing: 2.8px;                             /* Сильная разрядка */
+  color: var(--muted);                               /* Приглушённый */
+  text-transform: uppercase;                         /* Капс */
+}                                                    /* Конец logo__sub */
+
+/* ===== НАВИГАЦИЯ ===== */
+.nav {                                               /* Меню */
+  display: flex;                                     /* Ссылки в ряд */
+  gap: 18px;                                         /* Расстояние */
+  align-items: center;                               /* Выравнивание */
+}                                                    /* Конец nav */
+
+.nav__link {                                         /* Ссылка меню */
+  text-decoration: none;                             /* Без подчёркивания */
+  color: var(--muted);                               /* Приглушённый */
+  font-size: 14px;                                   /* Размер */
+  padding: 8px 10px;                                 /* “дорогая” зона клика */
+  border-radius: 12px;                               /* Скругление */
+}                                                    /* Конец nav__link */
+
+.nav__link:hover {                                   /* Наведение */
+  color: var(--text);                                /* Ярче */
+  background: rgba(20, 19, 18, 0.05);                /* Лёгкая подложка */
+}                                                    /* Конец hover */
+
+.userbar {                                           /* Блок пользователя (справа) */
+  display: flex;                                     /* В ряд */
+  gap: 10px;                                         /* Расстояние */
+  align-items: center;                               /* По вертикали */
+}                                                    /* Конец userbar */
+
+.userbar__name {                                     /* “Гость/имя” */
+  color: var(--muted);                               /* Приглушённый */
+  font-size: 13px;                                   /* Размер */
+}                                                    /* Конец userbar__name */
+
+/* ===== БУРГЕР ===== */
+.burger {                                            /* Кнопка для мобилки */
+  display: none;                                     /* На ПК скрыта */
+  background: transparent;                           /* Прозрачная */
+  border: 1px solid var(--line);                     /* Рамка */
+  border-radius: 12px;                               /* Скругление */
+  padding: 8px;                                      /* Отступы */
+  cursor: pointer;                                   /* Курсор “рука” */
+}                                                    /* Конец burger */
+
+.burger__line {                                      /* Полоски бургера */
+  display: block;                                    /* Блок */
+  width: 18px;                                       /* Ширина */
+  height: 2px;                                       /* Высота */
+  background: var(--text);                           /* Цвет */
+  margin: 4px 0;                                     /* Отступы */
+}                                                    /* Конец burger__line */
+
+/* ===== КНОПКИ ===== */
+.btn {                                               /* Основная кнопка */
+  display: inline-block;                             /* Ссылка как кнопка */
+  padding: 10px 14px;                                /* Отступы */
+  border-radius: 14px;                               /* Скругление */
+  background: var(--accent);                         /* Тёмный фон */
+  color: var(--bg);                                  /* Светлый текст */
+  text-decoration: none;                             /* Без подчёркивания */
+  font-weight: 800;                                  /* Жирно */
+  border: 1px solid rgba(20, 19, 18, 0.12);          /* Лёгкая обводка */
+  cursor: pointer;                                   /* Курсор */
+  box-shadow: 0 10px 18px rgba(20,19,18,0.10);       /* Тень кнопки */
+}                                                    /* Конец btn */
+
+.btn:hover {                                         /* Наведение на кнопку */
+  transform: translateY(-1px);                       /* Лёгкий “подъём” */
+}                                                    /* Конец hover */
+
+.btn--ghost {                                        /* Вторичная кнопка */
+  background: rgba(20, 19, 18, 0.04);                /* Слабая подложка */
+  color: var(--text);                                /* Тёмный текст */
+  border: 1px solid var(--line);                     /* Обводка */
+  box-shadow: none;                                  /* Без тени (строже) */
+  font-weight: 700;                                  /* Чуть легче */
+}                                                    /* Конец btn--ghost */
+
+.btn--small {                                        /* Маленькая кнопка */
+  padding: 8px 10px;                                 /* Меньше отступы */
+  border-radius: 12px;                               /* Скругление */
+  font-weight: 700;                                  /* Жирность */
+  font-size: 13px;                                   /* Размер */
+}                                                    /* Конец btn--small */
+
+/* ===== HERO ===== */
+.hero {                                              /* Первый экран */
+  padding: 72px 0 42px 0;                            /* Отступы */
+  border-bottom: 1px solid var(--line);              /* Линия */
+  position: relative;                                /* Для декоративной полосы */
+}                                                    /* Конец hero */
+
+.hero::before {                                      /* Декоративная тёмная полоса сверху секции */
+  content: "";                                       /* Псевдо-элемент */
+  position: absolute;                                /* Абсолютное позиционирование */
+  left: 0;                                           /* Влево */
+  top: 0;                                            /* Вверх */
+  width: 100%;                                       /* На всю ширину */
+  height: 10px;                                      /* Высота полосы */
+  background: rgba(20, 19, 18, 0.08);                /* Цвет полосы */
+}                                                    /* Конец hero::before */
+
+.hero__label {                                       /* Мелкая строка */
+  color: var(--muted);                               /* Приглушённый */
+  font-size: 13px;                                   /* Размер */
+  margin: 0 0 10px 0;                                /* Отступы */
+}                                                    /* Конец hero__label */
+
+.hero__title {                                       /* Большой заголовок */
+  font-size: 42px;                                   /* Размер */
+  margin: 0 0 12px 0;                                /* Отступ снизу */
+  max-width: 860px;                                  /* Ограничение ширины */
+}                                                    /* Конец hero__title */
+
+.hero__text {                                        /* Описание */
+  color: var(--muted);                               /* Приглушённый */
+  max-width: 740px;                                  /* Ограничение */
+  margin: 0 0 22px 0;                                /* Отступ */
+}                                                    /* Конец hero__text */
+
+.hero__actions {                                     /* Кнопки */
+  display: flex;                                     /* В ряд */
+  gap: 12px;                                         /* Расстояние */
+  flex-wrap: wrap;                                   /* Перенос при необходимости */
+}                                                    /* Конец hero__actions */
+
+/* ===== СЕКЦИИ ===== */
+.section {                                           /* Общий стиль секции */
+  padding: 46px 0;                                   /* Отступы */
+  border-bottom: 1px solid rgba(20,19,18,0.08);      /* Очень мягкая разделительная линия */
+}                                                    /* Конец section */
+
+.section--muted {                                    /* “панельная” секция */
+  background: rgba(20, 19, 18, 0.05);                /* Тёмная подложка-полоса */
+  border-top: 1px solid var(--line);                 /* Линия сверху */
+  border-bottom: 1px solid var(--line);              /* Линия снизу */
+}                                                    /* Конец section--muted */
+
+.section__title {                                    /* Заголовок секции */
+  margin: 0 0 10px 0;                                /* Отступ */
+  font-size: 24px;                                   /* Размер */
+}                                                    /* Конец section__title */
+
+.section__subtitle {                                 /* Подзаголовок */
+  margin: 0 0 22px 0;                                /* Отступ снизу */
+  color: var(--muted);                               /* Приглушённый */
+  max-width: 820px;                                  /* Ограничение */
+}                                                    /* Конец section__subtitle */
+
+/* ===== СЕТКА + КАРТОЧКИ ===== */
+.grid {                                              /* Сетка */
+  display: grid;                                     /* Grid */
+  grid-template-columns: repeat(3, 1fr);             /* 3 колонки */
+  gap: 14px;                                         /* Отступы */
+}                                                    /* Конец grid */
+
+.card {                                              /* Карточка */
+  background: var(--panel);                          /* Фон карточки */
+  border: 1px solid var(--line);                     /* Обводка */
+  border-radius: var(--radius);                      /* Скругление */
+  padding: 18px;                                     /* Отступы */
+  box-shadow: var(--shadow);                         /* Тень */
+}                                                    /* Конец card */
+
+.card:hover {                                        /* Наведение на карточку */
+  border-color: var(--line-strong);                  /* Чуть сильнее обводка */
+  transform: translateY(-1px);                       /* Лёгкий подъём */
+}                                                    /* Конец hover */
+
+.card__title {                                       /* Заголовок карточки */
+  margin: 0 0 8px 0;                                 /* Отступ */
+  font-size: 18px;                                   /* Размер */
+}                                                    /* Конец card__title */
+
+.card__meta {                                        /* Мета (год/топливо) */
+  margin: 0 0 10px 0;                                /* Отступ */
+  color: var(--muted);                               /* Цвет */
+  font-size: 13px;                                   /* Размер */
+}                                                    /* Конец card__meta */
+
+.card__text {                                        /* Текст карточки */
+  margin: 0 0 14px 0;                                /* Отступ */
+  color: var(--muted);                               /* Цвет */
+  font-size: 14px;                                   /* Размер */
+}                                                    /* Конец card__text */
+
+.card__row {                                         /* Нижняя строка карточки */
+  display: flex;                                     /* В ряд */
+  justify-content: space-between;                    /* Цена слева, кнопка справа */
+  align-items: center;                               /* По вертикали */
+  gap: 10px;                                         /* Отступ */
+}                                                    /* Конец card__row */
+
+.price {                                             /* Цена */
+  font-weight: 900;                                  /* Жирно */
+  letter-spacing: 0.3px;                             /* Чуть spacing */
+}                                                    /* Конец price */
+
+/* ===== ФИЛЬТРЫ (каталог) ===== */
+.filters {                                           /* Панель фильтров */
+  display: grid;                                     /* Grid */
+  gap: 12px;                                         /* Отступы */
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;          /* Поиск шире */
+  padding: 14px;                                     /* Отступы */
+  border: 1px solid var(--line);                     /* Обводка */
+  border-radius: var(--radius);                      /* Скругление */
+  background: rgba(20, 19, 18, 0.05);                /* Тёмная “полоса” */
+  box-shadow: 0 10px 24px rgba(20,19,18,0.08);       /* Тень */
+  margin-bottom: 14px;                               /* Отступ снизу */
+}                                                    /* Конец filters */
+
+.input, .select {                                    /* Общие стили для инпутов */
+  width: 100%;                                       /* На всю ширину */
+  padding: 12px 12px;                                /* Отступы */
+  border-radius: 14px;                               /* Скругление */
+  border: 1px solid var(--line);                     /* Обводка */
+  background: rgba(242, 234, 220, 0.72);             /* Чуть прозрачный “панельный” */
+  color: var(--text);                                /* Цвет текста */
+  outline: none;                                     /* Убираем обводку браузера */
+}                                                    /* Конец input/select */
+
+.input:focus, .select:focus {                        /* Фокус */
+  border-color: var(--line-strong);                  /* Усиленная обводка */
+  box-shadow: 0 0 0 3px rgba(20,19,18,0.08);         /* Мягкое свечение */
+}                                                    /* Конец focus */
+
+.hint {                                              /* Подсказка */
+  color: var(--muted);                               /* Цвет */
+  font-size: 13px;                                   /* Размер */
+  margin: 10px 0 0 0;                                /* Отступ */
+}                                                    /* Конец hint */
+
+/* ===== ФОРМА ===== */
+.form {                                              /* Форма */
+  max-width: 520px;                                  /* Ширина */
+  display: grid;                                     /* Grid */
+  gap: 12px;                                         /* Отступы */
+}                                                    /* Конец form */
+
+.form__label {                                       /* Подпись + поле */
+  display: grid;                                     /* Grid */
+  gap: 6px;                                          /* Отступ */
+  font-size: 14px;                                   /* Размер */
+  color: var(--muted);                               /* Цвет */
+}                                                    /* Конец form__label */
+
+.form__hint {                                        /* Подсказка под формой */
+  margin: 0;                                         /* Без отступов */
+  color: var(--muted);                               /* Цвет */
+  font-size: 13px;                                   /* Размер */
+}                                                    /* Конец form__hint */
+
+/* ===== ПОДВАЛ ===== */
+.footer {                                            /* Подвал */
+  border-top: 1px solid var(--line);                 /* Линия */
+  padding: 18px 0;                                   /* Отступы */
+  background: rgba(20, 19, 18, 0.05);                /* Тёмная полоса */
+}                                                    /* Конец footer */
+
+.footer__inner {                                     /* Внутри подвала */
+  display: flex;                                     /* В ряд */
+  justify-content: space-between;                    /* Разнести по краям */
+  align-items: center;                               /* По вертикали */
+  gap: 14px;                                         /* Отступ */
+}                                                    /* Конец footer__inner */
+
+.footer__text {                                      /* Текст подвала */
+  margin: 0;                                         /* Без отступов */
+  color: var(--muted);                               /* Цвет */
+  font-size: 13px;                                   /* Размер */
+}                                                    /* Конец footer__text */
+
+.footer__links {                                     /* Ссылки подвала */
+  display: flex;                                     /* В ряд */
+  gap: 14px;                                         /* Отступ */
+}                                                    /* Конец footer__links */
+
+.footer__link {                                      /* Ссылка подвала */
+  color: var(--muted);                               /* Цвет */
+  text-decoration: none;                             /* Без подчёркивания */
+  font-size: 13px;                                   /* Размер */
+  padding: 6px 8px;                                  /* Увеличиваем зону клика */
+  border-radius: 10px;                               /* Скругление */
+}                                                    /* Конец footer__link */
+
+.footer__link:hover {                                /* Наведение */
+  color: var(--text);                                /* Ярче */
+  background: rgba(20, 19, 18, 0.05);                /* Подложка */
+}                                                    /* Конец hover */
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 920px) {                          /* Для экранов <= 920px */
+  .grid { grid-template-columns: 1fr; }              /* Карточки в 1 колонку */
+  .filters { grid-template-columns: 1fr; }           /* Фильтры в 1 колонку */
+  .hero__title { font-size: 32px; }                  /* Заголовок меньше */
+
+  .burger { display: block; }                        /* Показываем бургер */
+
+  .nav {                                             /* Мобильное меню */
+    display: none;                                   /* Скрыто по умолчанию */
+    position: absolute;                              /* Поверх */
+    right: 4%;                                       /* Справа */
+    top: 64px;                                       /* Ниже шапки */
+    flex-direction: column;                          /* Ссылки столбиком */
+    align-items: flex-start;                         /* Влево */
+    background: rgba(242, 234, 220, 0.95);           /* Тёплый фон меню */
+    border: 1px solid var(--line);                   /* Обводка */
+    border-radius: 14px;                             /* Скругление */
+    padding: 12px;                                   /* Отступы */
+    width: 220px;                                    /* Ширина */
+    box-shadow: var(--shadow);                       /* Тень */
+  }                                                  /* Конец nav */
+
+  .nav.is-open { display: flex; }                    /* Показываем меню при классе is-open */
+.brand-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; } /* Полоска брендов: в ряд + перенос + отступ */
+.brand-chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(20,19,18,0.04); color: var(--muted); font-size: 13px; letter-spacing: 0.6px; } /* “Чип” бренда: круглый, с рамкой */
+.brand-chip:hover { color: var(--text); border-color: var(--line-strong); } /* Наведение: делаем контрастнее */
+.nav__link.is-active { /* Активная ссылка меню (текущая страница) */
+  color: var(--text); /* Делаем текст активной ссылки темнее */
+  background: rgba(20, 19, 18, 0.06); /* Лёгкая подложка */
+  border: 1px solid var(--line); /* Тонкая рамка (old money) */
+} /* Конец .is-active */
+
+.nav__link.is-active:hover { /* Если на активную ссылку навели мышкой */
+  border-color: var(--line-strong); /* Чуть сильнее обводка */
+} /* Конец hover */
+.catalog {
+  padding: 40px;
+}
+
+#cars-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.car-card {
+  background: #f5f1e8;
+  border: 1px solid #c9c2b8;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.car-card h3 {
+  margin-top: 0;
+}
+
+.car-card button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+
+          }                                                /* Конец media */
+
+
+/* ============================== */
+/* Модалка покупки                 */
+/* ============================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+.modal.hidden { display: none; }
+
+.modal__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(20,19,18,0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal__panel{
+  position: relative;
+  width: min(560px, calc(100% - 24px));
+  margin: 7vh auto 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.modal__title{
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.modal__subtitle{
+  margin: 0 0 14px;
+  opacity: .9;
+}
+
+.field { display: block; margin: 10px 0; }
+.field__label { display:block; font-weight: 800; margin: 0 0 6px; }
+
+.modal__actions{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top: 14px;
+}
+
+.modal__hint{
+  margin: 10px 0 0;
+  font-size: 14px;
+  opacity: .9;
+}
+
+.card__actions{display:flex; gap:10px; align-items:center;}

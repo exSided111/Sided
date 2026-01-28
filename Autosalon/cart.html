@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIAL MOTORS — Корзина</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="index.html">
+      <span class="logo__brand">IMPERIAL</span>
+      <span class="logo__sub">MOTORS • AUTOSALON</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a class="nav__link" href="index.html">Главная</a>
+      <a class="nav__link" href="catalog.html">Каталог</a>
+      <a class="nav__link" href="cart.html">Корзина</a>
+    </nav>
+
+    <div class="userbar">
+      <span class="userbar__name" id="userName">Гость</span>
+      <a class="btn btn--ghost btn--small" id="loginLink" href="login.html">Войти</a>
+      <button class="btn btn--ghost btn--small hidden" id="logoutBtn">Выйти</button>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="section" id="cartWrap">
+  <div class="container">
+    <h1 class="section__title">Корзина (предзаказ)</h1>
+    <p class="section__subtitle">Автомобили в корзине видит только авторизованный пользователь.</p>
+
+    <p class="hint hidden" id="cartEmpty">Корзина пуста. Перейдите в <a href="catalog.html">каталог</a> и оформите предзаказ.</p>
+
+    <div class="grid" id="cartList"></div>
+
+    <div class="card" style="margin-top: 14px;">
+      <div class="card__body">
+        <p class="card__text">Итого к оплате: <b id="cartTotal">0 ₽</b></p>
+        <div class="card__actions">
+          <button class="btn btn--ghost btn--small hidden" id="clearCartBtn" type="button">Очистить</button>
+          <button class="btn btn--small hidden" id="payBtn" type="button">Перейти к оплате</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__text">© 2026 IMPERIAL MOTORS. Все права защищены.</p>
+    <div class="footer__links">
+      <a class="footer__link" href="index.html">Главная</a>
+      <a class="footer__link" href="catalog.html">Каталог</a>
+      <a class="footer__link" href="login.html">Вход</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cars.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

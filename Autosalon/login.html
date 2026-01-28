@@ -1,0 +1,94 @@
+<!DOCTYPE html> <!-- HTML5 -->
+<html lang="ru"> <!-- Язык -->
+<head> <!-- head -->
+  <meta charset="UTF-8" /> <!-- Кодировка -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Адаптив -->
+  <title>IMPERIAL MOTORS — Вход</title> <!-- Вкладка -->
+  <link rel="stylesheet" href="css/style.css" /> <!-- CSS -->
+</head> <!-- Конец head -->
+<body> <!-- body -->
+
+<header class="header"> <!-- Шапка -->
+  <div class="container header__inner"> <!-- Контейнер -->
+
+    <a class="logo" href="index.html"> <!-- Лого -->
+      <span class="logo__brand">IMPERIAL</span> <!-- Название -->
+      <span class="logo__sub">MOTORS • AUTOSALON</span> <!-- Подпись -->
+    </a> <!-- Конец -->
+
+    <nav class="nav" id="nav"> <!-- Меню -->
+      <a class="nav__link" href="index.html">Главная</a> <!-- Ссылка -->
+      <a class="nav__link" href="catalog.html">Каталог</a> <!-- Ссылка -->
+      <a class="nav__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+    </nav> <!-- Конец nav -->
+
+    <div class="userbar"> <!-- Пользователь -->
+      <span class="userbar__name" id="userName">Гость</span> <!-- Имя -->
+      <a class="btn btn--ghost btn--small" id="loginLink" href="login.html">Войти</a> <!-- Войти -->
+      <button class="btn btn--ghost btn--small hidden" id="logoutBtn">Выйти</button> <!-- Выйти -->
+      <button class="burger" id="burger" aria-label="Открыть меню"> <!-- Бургер -->
+        <span class="burger__line"></span> <!-- Линия -->
+        <span class="burger__line"></span> <!-- Линия -->
+        <span class="burger__line"></span> <!-- Линия -->
+      </button> <!-- Конец -->
+    </div> <!-- Конец userbar -->
+
+  </div> <!-- Конец container -->
+</header> <!-- Конец header -->
+
+<main class="section"> <!-- Основной блок -->
+  <div class="container"> <!-- Контейнер -->
+    <h1 class="section__title">Вход в кабинет</h1> <!-- Заголовок -->
+    <p class="section__subtitle">Авторизуйтесь, чтобы оформлять предзаказ и пользоваться корзиной.</p> <!-- Подзаголовок -->
+
+    <form class="form" id="loginForm"> <!-- Форма -->
+      <label class="form__label"> <!-- Лейбл -->
+        Логин <!-- Текст -->
+        <input class="input" type="text" name="username" placeholder="например: admin" required /> <!-- Поле -->
+      </label> <!-- Конец label -->
+
+      <label class="form__label"> <!-- Лейбл -->
+        Пароль <!-- Текст -->
+        <input class="input" type="password" name="password" placeholder="********" required /> <!-- Поле -->
+      </label> <!-- Конец label -->
+
+      <button class="btn" type="submit">Войти</button> <!-- Кнопка -->
+      <p class="form__hint" id="loginHint"></p> <!-- Подсказка -->
+    </form> <!-- Конец form -->
+  </div> <!-- Конец container -->
+</main> <!-- Конец main -->
+
+<footer class="footer"> <!-- Подвал -->
+  <div class="container footer__inner"> <!-- Контейнер -->
+    <p class="footer__text">© 2026 IMPERIAL MOTORS. Все права защищены.</p> <!-- Текст -->
+    <div class="footer__links"> <!-- Ссылки -->
+      <a class="footer__link" href="catalog.html">Каталог</a> <!-- Ссылка -->
+      <a class="footer__link" href="cart.html">Корзина</a> <!-- Ссылка -->
+    </div> <!-- Конец -->
+  </div> <!-- Конец -->
+</footer> <!-- Конец footer -->
+
+<script src="js/auth.js"></script> <!-- Авторизация -->
+<script src="js/main.js"></script> <!-- UI -->
+
+<script> // JS только для этой страницы
+  const loginForm = document.getElementById("loginForm"); // Находим форму
+  const loginHint = document.getElementById("loginHint"); // Находим блок подсказки
+
+  loginForm.addEventListener("submit", (event) => { // Слушаем отправку формы
+    event.preventDefault(); // Запрещаем перезагрузку страницы
+    const formData = new FormData(loginForm); // Собираем значения полей формы
+    const username = formData.get("username"); // Достаём логин
+    const password = formData.get("password"); // Достаём пароль
+    const result = login(username, password); // Вызываем login() из auth.js
+    loginHint.textContent = result.message; // Показываем сообщение
+    if (result.ok) {
+      const ret = sessionStorage.getItem("imperial_motors_return_to");
+      if (ret) sessionStorage.removeItem("imperial_motors_return_to");
+      window.location.href = ret || "catalog.html"; // Если запомнили страницу — вернём туда
+    }
+  }); // Конец обработчика
+</script> <!-- Конец скрипта -->
+
+</body> <!-- Конец body -->
+</html> <!-- Конец html -->
